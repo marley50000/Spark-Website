@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Spark Operations - Let's Start Your Journey</title>
+    <meta name="description" content="Get in touch with Spark Operations to discuss your startup's technology needs and start your transformation journey.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-charcoal': '#1a1a1a',
+                        'electric-blue': '#00d4ff',
+                        'neon-cyan': '#00ffff',
+                        'warm-amber': '#ffb347',
+                        'muted-purple': '#8b5cf6'
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            transition: left 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            left: 100%;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 12px 16px;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.1);
+            background: rgba(255, 255, 255, 0.08);
+        }
+        
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-label {
+            position: absolute;
+            top: -8px;
+            left: 12px;
+            background: #1a1a1a;
+            padding: 0 8px;
+            font-size: 0.875rem;
+            color: #00d4ff;
+            pointer-events: none;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+        
+        .contact-card:hover {
+            border-color: rgba(0, 212, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+            transform: translateY(-5px);
+        }
+        
+        .hero-bg {
+            background: radial-gradient(circle at 30% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        #1a1a1a;
+        }
+        
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, #00d4ff, #8b5cf6);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .error-message {
+            display: none;
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-right: 8px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-deep-charcoal text-white font-display">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link hover:text-electric-blue transition-colors">Home</a>
+                    <a href="about.html" class="nav-link hover:text-electric-blue transition-colors">About</a>
+                    <a href="services.html" class="nav-link hover:text-electric-blue transition-colors">Services</a>
+                    <a href="contact.html" class="nav-link text-electric-blue font-medium">Contact</a>
+                </div>
+                
+                <button class="cta-button px-6 py-2 rounded-lg font-medium text-white">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-electric-blue to-neon-cyan bg-clip-text text-transparent">
+                        Let's Start Your Journey
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
+                    Ready to transform your startup? Get in touch with our team of experts and discover how we can accelerate your success.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form Section -->
+    <section class="py-20 bg-gradient-to-b from-deep-charcoal to-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16">
+                <!-- Contact Form -->
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl font-bold mb-8">Get In Touch</h2>
+                    <p class="text-xl text-gray-300 mb-8">
+                        Fill out the form below and we'll get back to you within 24 hours to discuss your project.
+                    </p>
+                    
+                    <form id="contact-form" class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="firstName" class="form-input w-full" placeholder="John" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="lastName" class="form-input w-full" placeholder="Doe" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" name="email" class="form-input w-full" placeholder="john@example.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Company Name</label>
+                            <input type="text" name="company" class="form-input w-full" placeholder="Your Startup Name">
+                        </div>
+                        
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div class="form-group">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" name="phone" class="form-input w-full" placeholder="+1 (555) 123-4567">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Budget Range</label>
+                                <select name="budget" class="form-input w-full" required>
+                                    <option value="">Select Budget</option>
+                                    <option value="5000-15000">$5,000 - $15,000</option>
+                                    <option value="15000-50000">$15,000 - $50,000</option>
+                                    <option value="50000+">$50,000+</option>
+                                    <option value="custom">Custom</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Services Needed</label>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-3">
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="services" value="cloud" class="text-electric-blue">
+                                    <span class="text-gray-300">Cloud Infrastructure</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="services" value="ai" class="text-electric-blue">
+                                    <span class="text-gray-300">AI & ML</span>
+                                </label>
+                                <label class="flex items-center space-x-2 cursor-pointer">
+                                    <input type="checkbox" name="services" value="security" class="text-electric-blue">
+                                    <span class="text-gray-300">Security</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Project Description</label>
+                            <textarea name="description" rows="5" class="form-input w-full" 
+                                      placeholder="Tell us about your project, goals, and any specific requirements..." required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="flex items-center space-x-2 cursor-pointer">
+                                <input type="checkbox" name="newsletter" value="yes" class="text-electric-blue">
+                                <span class="text-gray-300 text-sm">
+                                    I'd like to receive updates about Spark Operations services and insights
+                                </span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="cta-button w-full py-4 rounded-lg font-semibold text-lg text-white glow-effect flex items-center justify-center">
+                            <div class="loading-spinner"></div>
+                            <span class="submit-text">Send Message</span>
+                        </button>
+                        
+                        <div class="success-message" id="success-message">
+                            <strong>Thank you!</strong> Your message has been sent successfully. We'll get back to you within 24 hours.
+                        </div>
+                        
+                        <div class="error-message" id="error-message">
+                            <strong>Oops!</strong> Something went wrong. Please try again or contact us directly.
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Contact Information -->
+                <div class="space-y-8 scroll-reveal">
+                    <div class="contact-card">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-electric-blue to-neon-cyan rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                                    <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold">Email Us</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2">For general inquiries and project discussions</p>
+                        <a href="mailto:hello@sparkoperations.com" class="text-electric-blue hover:text-neon-cyan transition-colors">
+                            hello@sparkoperations.com
+                        </a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-warm-amber to-orange-500 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold">Call Us</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2">For urgent matters and immediate support</p>
+                        <a href="tel:+1-555-SPARK-OPS" class="text-warm-amber hover:text-orange-400 transition-colors">
+                            +1 (555) SPARK-OPS
+                        </a>
+                        <p class="text-sm text-gray-400 mt-2">Mon-Fri 9AM-6PM PST</p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-gradient-to-br from-muted-purple to-pink-500 rounded-lg flex items-center justify-center mr-4">
+                                <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl font-bold">Visit Us</h3>
+                        </div>
+                        <p class="text-gray-300 mb-2">San Francisco Bay Area</p>
+                        <address class="text-muted-purple not-italic">
+                            123 Innovation Drive<br>
+                            Palo Alto, CA 94301
+                        </address>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <h3 class="text-xl font-bold mb-4">Follow Our Journey</h3>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-10 h-10 bg-gradient-to-br from-electric-blue to-neon-cyan rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gradient-to-br from-warm-amber to-orange-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-gradient-to-br from-muted-purple to-pink-500 rounded-lg flex items-center justify-center hover:scale-110 transition-transform">
+                                <svg class="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12.017 0C5.396 0 .029 5.367.029 11.987c0 5.079 3.158 9.417 7.618 11.174-.105-.949-.199-2.403.041-3.439.219-.937 1.406-5.957 1.406-5.957s-.359-.72-.359-1.781c0-1.663.967-2.911 2.168-2.911 1.024 0 1.518.769 1.518 1.688 0 1.029-.653 2.567-.992 3.992-.285 1.193.6 2.165 1.775 2.165 2.128 0 3.768-2.245 3.768-5.487 0-2.861-2.063-4.869-5.008-4.869-3.41 0-5.409 2.562-5.409 5.199 0 1.033.394 2.143.889 2.741.099.12.112.225.085.345-.09.375-.293 1.199-.334 1.363-.053.225-.172.271-.402.165-1.495-.69-2.433-2.878-2.433-4.646 0-3.776 2.748-7.252 7.92-7.252 4.158 0 7.392 2.967 7.392 6.923 0 4.135-2.607 7.462-6.233 7.462-1.214 0-2.357-.629-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24.009 12.017 24.009c6.624 0 11.99-5.367 11.99-11.988C24.007 5.367 18.641.001.012.001z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Frequently Asked Questions</h2>
+                <p class="text-xl text-gray-300">
+                    Quick answers to common questions about working with Spark Operations
+                </p>
+            </div>
+            
+            <div class="space-y-6">
+                <div class="glass-morphism p-6 rounded-xl scroll-reveal">
+                    <h3 class="text-xl font-bold mb-3 text-electric-blue">How quickly can you start a project?</h3>
+                    <p class="text-gray-300">
+                        We can typically begin initial assessments and planning within 48 hours of contract signing. 
+                        Most projects start within 1-2 weeks, depending on complexity and team availability.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-6 rounded-xl scroll-reveal">
+                    <h3 class="text-xl font-bold mb-3 text-neon-cyan">What's your typical project timeline?</h3>
+                    <p class="text-gray-300">
+                        Project timelines vary based on scope. MVP development typically takes 8-12 weeks, 
+                        while full-scale implementations can take 3-6 months. We provide detailed timelines during consultation.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-6 rounded-xl scroll-reveal">
+                    <h3 class="text-xl font-bold mb-3 text-warm-amber">Do you work with startups at any stage?</h3>
+                    <p class="text-gray-300">
+                        Yes! We work with startups from pre-seed to Series C and beyond. Our services scale with your needs, 
+                        from initial MVP development to enterprise-grade infrastructure for mature companies.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-6 rounded-xl scroll-reveal">
+                    <h3 class="text-xl font-bold mb-3 text-muted-purple">What technologies do you specialize in?</h3>
+                    <p class="text-gray-300">
+                        We're technology agnostic and work with the best tools for each project. Our expertise includes AWS, 
+                        Google Cloud, Azure, Kubernetes, React, Node.js, Python, TensorFlow, and many other modern technologies.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-6 rounded-xl scroll-reveal">
+                    <h3 class="text-xl font-bold mb-3 text-electric-blue">How do you ensure project success?</h3>
+                    <p class="text-gray-300">
+                        We use agile methodologies with weekly sprints, regular check-ins, and transparent communication. 
+                        Every project includes dedicated project management and quality assurance to ensure delivery excellence.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-deep-charcoal via-gray-900 to-deep-charcoal">
+        <div class="max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Transform Your Startup?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Join hundreds of successful startups that have accelerated their growth with Spark Operations
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="cta-button px-8 py-4 rounded-lg font-semibold text-lg text-white glow-effect">
+                    Start Your Project Today
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                    Schedule Free Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-charcoal border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                <div class="text-gray-400 text-center md:text-right">
+                    <p>&copy; 2024 Spark Operations. All rights reserved.</p>
+                    <p class="text-sm mt-1">Transforming startups through innovation and excellence.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Form handling
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitButton = this.querySelector('button[type="submit"]');
+            const spinner = submitButton.querySelector('.loading-spinner');
+            const submitText = submitButton.querySelector('.submit-text');
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            // Show loading state
+            spinner.style.display = 'inline-block';
+            submitText.textContent = 'Sending...';
+            submitButton.disabled = true;
+            
+            // Hide previous messages
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            
+            // Simulate form submission (replace with actual API call)
+            setTimeout(() => {
+                // Reset button state
+                spinner.style.display = 'none';
+                submitText.textContent = 'Send Message';
+                submitButton.disabled = false;
+                
+                // Show success message
+                successMessage.style.display = 'block';
+                
+                // Reset form
+                this.reset();
+                
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                
+            }, 2000);
+        });
+        
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Contact card animations
+        document.querySelectorAll('.contact-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                anime({
+                    targets: card,
+                    translateY: -5,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                anime({
+                    targets: card,
+                    translateY: 0,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // CTA button animations
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                anime({
+                    targets: button,
+                    scale: 1.05,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                anime({
+                    targets: button,
+                    scale: 1,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // Form input animations
+        document.querySelectorAll('.form-input').forEach(input => {
+            input.addEventListener('focus', () => {
+                anime({
+                    targets: input,
+                    scale: [1, 1.02, 1],
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // Page load animations
+        anime.timeline()
+            .add({
+                targets: '.scroll-reveal',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+    </script>
+</body>
+</html>

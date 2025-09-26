@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Spark Operations - Innovation Through Excellence</title>
+    <meta name="description" content="Learn about Spark Operations' mission to transform startups through cutting-edge technology, expert teams, and proven methodologies.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-charcoal': '#1a1a1a',
+                        'electric-blue': '#00d4ff',
+                        'neon-cyan': '#00ffff',
+                        'warm-amber': '#ffb347',
+                        'muted-purple': '#8b5cf6'
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            transition: left 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            left: 100%;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 12px;
+            height: 12px;
+            background: linear-gradient(135deg, #00d4ff, #8b5cf6);
+            border-radius: 50%;
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 1.5rem;
+            width: 2px;
+            height: calc(100% - 1rem);
+            background: linear-gradient(180deg, #00d4ff, transparent);
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        .team-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .team-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .metric-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+        
+        .metric-card:hover {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 10px 30px rgba(0, 212, 255, 0.1);
+        }
+        
+        .hero-bg {
+            background: radial-gradient(circle at 30% 20%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
+                        #1a1a1a;
+        }
+    </style>
+</head>
+<body class="bg-deep-charcoal text-white font-display">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link hover:text-electric-blue transition-colors">Home</a>
+                    <a href="about.html" class="nav-link text-electric-blue font-medium">About</a>
+                    <a href="services.html" class="nav-link hover:text-electric-blue transition-colors">Services</a>
+                    <a href="contact.html" class="nav-link hover:text-electric-blue transition-colors">Contact</a>
+                </div>
+                
+                <button class="cta-button px-6 py-2 rounded-lg font-medium text-white">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-bg pt-32 pb-20">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="bg-gradient-to-r from-electric-blue to-neon-cyan bg-clip-text text-transparent">
+                        Innovation Through Excellence
+                    </span>
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto">
+                    We're a team of visionary technologists dedicated to transforming ambitious startup ideas into market-leading realities
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-20">
+                <div class="metric-card text-center scroll-reveal">
+                    <div class="text-4xl font-bold text-electric-blue mb-2">500+</div>
+                    <div class="text-gray-300">Projects Delivered</div>
+                </div>
+                <div class="metric-card text-center scroll-reveal">
+                    <div class="text-4xl font-bold text-neon-cyan mb-2">98%</div>
+                    <div class="text-gray-300">Client Satisfaction</div>
+                </div>
+                <div class="metric-card text-center scroll-reveal">
+                    <div class="text-4xl font-bold text-warm-amber mb-2">$50M+</div>
+                    <div class="text-gray-300">Funding Raised</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Story -->
+    <section class="py-20 bg-gradient-to-b from-deep-charcoal to-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="scroll-reveal">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">
+                        Our Mission
+                    </h2>
+                    <div class="space-y-6 text-lg text-gray-300">
+                        <p>
+                            Founded in 2019 by a team of ex-Google and Microsoft engineers, Spark Operations was born from a simple observation: 
+                            too many brilliant startup ideas fail due to technical execution challenges.
+                        </p>
+                        <p>
+                            We believe that every innovative idea deserves world-class technical implementation. Our mission is to bridge the gap 
+                            between visionary entrepreneurs and the complex technological landscape of modern business.
+                        </p>
+                        <p>
+                            Today, we're proud to have helped over 200 startups achieve their goals, from seed-stage companies to unicorns, 
+                            providing the technical foundation that enables their success.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="scroll-reveal">
+                    <img src="resources/tech-workspace.jpg" alt="Modern Tech Workspace" 
+                         class="rounded-xl shadow-2xl w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Timeline -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Our Journey</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    From a small team of engineers to a leading startup technology partner
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="space-y-12">
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-electric-blue mr-4">2019</span>
+                                <h3 class="text-2xl font-bold">Foundation</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Spark Operations founded by Alex Chen, Sarah Rodriguez, and Michael Thompson, 
+                                bringing together 15+ years of combined experience from top tech companies.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-neon-cyan mr-4">2020</span>
+                                <h3 class="text-2xl font-bold">First Major Success</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Helped HealthTech startup MedFlow scale from 1,000 to 100,000 users in 6 months, 
+                                establishing our reputation for handling rapid growth scenarios.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-warm-amber mr-4">2021</span>
+                                <h3 class="text-2xl font-bold">Series A & Expansion</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Raised $5M Series A funding, expanded team to 25 engineers, and opened 
+                                additional offices in San Francisco and Austin.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-muted-purple mr-4">2022</span>
+                                <h3 class="text-2xl font-bold">AI/ML Division Launch</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Launched specialized AI and Machine Learning division, helping startups 
+                                integrate cutting-edge intelligence into their products.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-electric-blue mr-4">2023</span>
+                                <h3 class="text-2xl font-bold">Unicorn Partnerships</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Began partnerships with 3 unicorn startups, providing enterprise-grade 
+                                infrastructure for companies valued over $1B.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item scroll-reveal">
+                        <div class="glass-morphism p-8 rounded-xl">
+                            <div class="flex items-center mb-4">
+                                <span class="text-2xl font-bold text-neon-cyan mr-4">2024</span>
+                                <h3 class="text-2xl font-bold">Global Expansion</h3>
+                            </div>
+                            <p class="text-gray-300">
+                                Expanded to serve international markets, with team growth to 75+ engineers 
+                                and successful partnerships across North America, Europe, and Asia.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="py-20 bg-gradient-to-b from-gray-900 to-deep-charcoal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Leadership Team</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Meet the visionary leaders driving Spark Operations' success
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="team-card glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <img src="resources/team-1.jpg" alt="Alex Chen" 
+                         class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold mb-2">Alex Chen</h3>
+                    <p class="text-electric-blue mb-4">CEO & Co-Founder</p>
+                    <p class="text-gray-300 text-sm">
+                        Former Google Principal Engineer with 12 years of experience scaling cloud infrastructure. 
+                        Led teams that built systems serving billions of users.
+                    </p>
+                </div>
+                
+                <div class="team-card glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <img src="resources/team-1.jpg" alt="Sarah Rodriguez" 
+                         class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold mb-2">Sarah Rodriguez</h3>
+                    <p class="text-neon-cyan mb-4">CTO & Co-Founder</p>
+                    <p class="text-gray-300 text-sm">
+                        Ex-Microsoft Distinguished Engineer specializing in AI and machine learning. 
+                        PhD in Computer Science from MIT, 15+ patents in distributed systems.
+                    </p>
+                </div>
+                
+                <div class="team-card glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <img src="resources/team-1.jpg" alt="Michael Thompson" 
+                         class="w-32 h-32 rounded-full mx-auto mb-6 object-cover">
+                    <h3 class="text-2xl font-bold mb-2">Michael Thompson</h3>
+                    <p class="text-warm-amber mb-4">VP of Engineering</p>
+                    <p class="text-gray-300 text-sm">
+                        Former Amazon Principal Engineer with expertise in security and compliance. 
+                        Built zero-downtime systems handling millions of transactions daily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Values Section -->
+    <section class="py-20 bg-deep-charcoal">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Our Values</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    The principles that guide every decision and partnership
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-electric-blue to-neon-cyan rounded-lg mx-auto mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Excellence</h3>
+                    <p class="text-gray-300 text-sm">
+                        We deliver world-class solutions that exceed expectations and set new industry standards.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-warm-amber to-orange-500 rounded-lg mx-auto mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Partnership</h3>
+                    <p class="text-gray-300 text-sm">
+                        Your success is our success. We become true partners in your journey.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-muted-purple to-pink-500 rounded-lg mx-auto mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Innovation</h3>
+                    <p class="text-gray-300 text-sm">
+                        We embrace cutting-edge technologies and push the boundaries of what's possible.
+                    </p>
+                </div>
+                
+                <div class="glass-morphism p-8 rounded-xl text-center scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg mx-auto mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4">Transparency</h3>
+                    <p class="text-gray-300 text-sm">
+                        Open communication and clear processes build trust and ensure project success.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-deep-charcoal via-gray-900 to-deep-charcoal">
+        <div class="max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Start Your Journey?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Let's discuss how Spark Operations can accelerate your startup's success
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="cta-button px-8 py-4 rounded-lg font-semibold text-lg text-white glow-effect">
+                    Schedule Consultation
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                    View Case Studies
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-charcoal border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                <div class="text-gray-400 text-center md:text-right">
+                    <p>&copy; 2024 Spark Operations. All rights reserved.</p>
+                    <p class="text-sm mt-1">Transforming startups through innovation and excellence.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll reveal animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('revealed');
+                }
+            });
+        }, observerOptions);
+        
+        document.querySelectorAll('.scroll-reveal').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // Team card animations
+        document.querySelectorAll('.team-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                anime({
+                    targets: card,
+                    rotateY: 5,
+                    rotateX: 5,
+                    translateY: -10,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                anime({
+                    targets: card,
+                    rotateY: 0,
+                    rotateX: 0,
+                    translateY: 0,
+                    duration: 300,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // CTA button animations
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                anime({
+                    targets: button,
+                    scale: 1.05,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+            
+            button.addEventListener('mouseleave', () => {
+                anime({
+                    targets: button,
+                    scale: 1,
+                    duration: 200,
+                    easing: 'easeOutQuad'
+                });
+            });
+        });
+        
+        // Page load animations
+        anime.timeline()
+            .add({
+                targets: '.scroll-reveal',
+                translateY: [50, 0],
+                opacity: [0, 1],
+                duration: 800,
+                delay: anime.stagger(100),
+                easing: 'easeOutQuad'
+            });
+    </script>
+</body>
+</html>

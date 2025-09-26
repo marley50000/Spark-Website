@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spark Operations - Transforming Ideas into Reality Through Innovation</title>
+    <meta name="description" content="Spark Operations delivers cutting-edge solutions that propel startups into the future with advanced technology, data analytics, and operational excellence.">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- Core Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.18.0/matter.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.4.0/echarts.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'deep-charcoal': '#1a1a1a',
+                        'electric-blue': '#00d4ff',
+                        'neon-cyan': '#00ffff',
+                        'warm-amber': '#ffb347',
+                        'muted-purple': '#8b5cf6'
+                    },
+                    fontFamily: {
+                        'display': ['Inter', 'sans-serif'],
+                        'mono': ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom styles for 3D effects */
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+        }
+        
+        .particle-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .content-layer {
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-text {
+            background: linear-gradient(135deg, #ffffff 0%, #00d4ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .particle-bg {
+            background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 70%);
+        }
+        
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+        
+        .service-card:hover {
+            transform: rotateY(5deg) rotateX(5deg) translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+        
+        .metric-counter {
+            font-variant-numeric: tabular-nums;
+        }
+        
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .scroll-reveal.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .nav-link {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+            transition: left 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            left: 100%;
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, #00d4ff 0%, #8b5cf6 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        .cta-button:hover::before {
+            left: 100%;
+        }
+        
+        .data-viz-container {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 12px;
+            padding: 24px;
+        }
+    </style>
+</head>
+<body class="bg-deep-charcoal text-white font-display overflow-x-hidden">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="nav-link text-electric-blue font-medium">Home</a>
+                    <a href="about.html" class="nav-link hover:text-electric-blue transition-colors">About</a>
+                    <a href="services.html" class="nav-link hover:text-electric-blue transition-colors">Services</a>
+                    <a href="contact.html" class="nav-link hover:text-electric-blue transition-colors">Contact</a>
+                </div>
+                
+                <button class="cta-button px-6 py-2 rounded-lg font-medium text-white">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center particle-bg">
+        <canvas id="particle-canvas" class="particle-canvas"></canvas>
+        
+        <div class="content-layer max-w-7xl mx-auto px-6 py-20 text-center">
+            <div class="floating-animation">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 hero-text" id="hero-title">
+                    Transforming Ideas into Reality
+                </h1>
+                <div class="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto">
+                    <span id="typed-text"></span>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+                <button class="cta-button px-8 py-4 rounded-lg font-semibold text-lg text-white glow-effect">
+                    Start Your Journey
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                    Watch Demo
+                </button>
+            </div>
+            
+            <!-- Live Metrics Dashboard -->
+            <div class="data-viz-container max-w-4xl mx-auto scroll-reveal">
+                <h3 class="text-2xl font-bold mb-6 text-center">Real-Time Performance Metrics</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-electric-blue metric-counter" data-target="247">0</div>
+                        <div class="text-sm text-gray-400 mt-1">Active Projects</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-neon-cyan metric-counter" data-target="89">0</div>
+                        <div class="text-sm text-gray-400 mt-1">Success Rate %</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-warm-amber metric-counter" data-target="156">0</div>
+                        <div class="text-sm text-gray-400 mt-1">Happy Clients</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-muted-purple metric-counter" data-target="42">0</div>
+                        <div class="text-sm text-gray-400 mt-1">Days Avg Delivery</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Preview -->
+    <section class="py-20 bg-gradient-to-b from-deep-charcoal to-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Our Core Services</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    We provide end-to-end solutions that transform your startup vision into market-ready reality
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="service-card glass-morphism p-8 rounded-xl scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-electric-blue to-neon-cyan rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Cloud Infrastructure</h3>
+                    <p class="text-gray-300 mb-6">
+                        Scalable, secure cloud solutions that grow with your business. From architecture design to deployment and optimization.
+                    </p>
+                    <div class="flex items-center text-electric-blue font-medium">
+                        Learn More
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="service-card glass-morphism p-8 rounded-xl scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-warm-amber to-orange-500 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">AI & Machine Learning</h3>
+                    <p class="text-gray-300 mb-6">
+                        Intelligent automation and predictive analytics that give your startup a competitive edge in the market.
+                    </p>
+                    <div class="flex items-center text-electric-blue font-medium">
+                        Learn More
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+                
+                <div class="service-card glass-morphism p-8 rounded-xl scroll-reveal">
+                    <div class="w-16 h-16 bg-gradient-to-br from-muted-purple to-pink-500 rounded-lg mb-6 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M12 15v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1zm-6 0v2a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1zm12-6v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1zm-6 0v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1zm6-6v2a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1zm-6 0v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">Security & Compliance</h3>
+                    <p class="text-gray-300 mb-6">
+                        Enterprise-grade security solutions that protect your data and ensure regulatory compliance from day one.
+                    </p>
+                    <div class="flex items-center text-electric-blue font-medium">
+                        Learn More
+                        <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Data Dashboard -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 scroll-reveal">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">Live Performance Dashboard</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    Monitor your startup's vital signs with our real-time analytics platform
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="scroll-reveal">
+                    <div class="data-viz-container">
+                        <div id="main-chart" style="width: 100%; height: 400px;"></div>
+                    </div>
+                </div>
+                
+                <div class="space-y-8 scroll-reveal">
+                    <div class="glass-morphism p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4 text-electric-blue">Revenue Growth</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Monthly Recurring Revenue</span>
+                            <span class="text-2xl font-bold text-neon-cyan">$247K</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                            <div class="bg-gradient-to-r from-electric-blue to-neon-cyan h-2 rounded-full" style="width: 73%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-morphism p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4 text-warm-amber">Customer Satisfaction</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Net Promoter Score</span>
+                            <span class="text-2xl font-bold text-warm-amber">89</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                            <div class="bg-gradient-to-r from-warm-amber to-orange-500 h-2 rounded-full" style="width: 89%"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-morphism p-6 rounded-lg">
+                        <h4 class="text-xl font-bold mb-4 text-muted-purple">System Performance</h4>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-300">Uptime & Reliability</span>
+                            <span class="text-2xl font-bold text-muted-purple">99.9%</span>
+                        </div>
+                        <div class="w-full bg-gray-700 rounded-full h-2 mt-3">
+                            <div class="bg-gradient-to-r from-muted-purple to-pink-500 h-2 rounded-full" style="width: 99.9%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-deep-charcoal via-gray-900 to-deep-charcoal">
+        <div class="max-w-4xl mx-auto px-6 text-center scroll-reveal">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                Ready to Transform Your Startup?
+            </h2>
+            <p class="text-xl text-gray-300 mb-8">
+                Join hundreds of successful startups that have accelerated their growth with Spark Operations
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="cta-button px-8 py-4 rounded-lg font-semibold text-lg text-white glow-effect">
+                    Start Your Project Today
+                </button>
+                <button class="glass-morphism px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:bg-opacity-10 transition-all">
+                    Schedule Consultation
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-deep-charcoal border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center justify-between">
+                <div class="flex items-center space-x-2 mb-4 md:mb-0">
+                    <div class="w-8 h-8 bg-gradient-to-br from-electric-blue to-muted-purple rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-sm">SO</span>
+                    </div>
+                    <span class="text-xl font-bold">Spark Operations</span>
+                </div>
+                <div class="text-gray-400 text-center md:text-right">
+                    <p>&copy; 2024 Spark Operations. All rights reserved.</p>
+                    <p class="text-sm mt-1">Transforming startups through innovation and excellence.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main JavaScript -->
+    <script src="main.js"></script>
+</body>
+</html>
